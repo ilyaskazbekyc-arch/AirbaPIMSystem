@@ -1,0 +1,231 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.pim-wrap{padding:1rem 0}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.logo{width:36px;height:36px;background:#1D9E75;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff}
+.header h1{font-size:17px;font-weight:500;color:var(--color-text-primary)}
+.header span{font-size:12px;color:var(--color-text-secondary);margin-left:4px}
+.tabs{display:flex;gap:4px;margin-bottom:1.5rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:4px}
+.tab{padding:6px 14px;border:none;background:transparent;font-size:13px;color:var(--color-text-secondary);border-radius:6px;cursor:pointer;font-family:var(--font-sans)}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border:0.5px solid var(--color-border-tertiary)}
+.section{display:none}
+.section.active{display:block}
+
+.sku-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.sku-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.sku-badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:500}
+.badge-ok{background:#EAF3DE;color:#3B6D11}
+.badge-review{background:#FAEEDA;color:#854F0B}
+.badge-fixed{background:#E1F5EE;color:#0F6E56}
+.field-row{display:grid;grid-template-columns:160px 1fr;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:start}
+.field-row:last-child{border-bottom:none}
+.field-label{font-size:12px;color:var(--color-text-secondary);padding-top:2px}
+.field-val{font-size:13px;color:var(--color-text-primary)}
+.field-val.strike{text-decoration:line-through;color:var(--color-text-secondary);font-size:12px}
+.field-val.new-name{font-weight:500;color:#0F6E56;background:#E1F5EE;padding:4px 8px;border-radius:6px;display:inline-block}
+.field-val.barcode{font-family:var(--font-mono);font-size:12px}
+.reason-box{background:var(--color-background-secondary);border-left:2px solid #EF9F27;padding:8px 12px;border-radius:0 6px 6px 0;font-size:12px;color:var(--color-text-secondary);margin-top:8px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.75rem 1rem}
+.stat-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+
+.sku-input-area{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem}
+.sku-input-area textarea{width:100%;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 12px;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-secondary);resize:vertical;min-height:80px}
+.process-btn{background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 16px;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.process-btn:hover{background:var(--color-background-secondary)}
+.process-btn .arr{font-size:14px}
+
+.fam-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;max-height:280px;overflow-y:auto}
+.fam-item{font-size:12px;padding:5px 10px;background:var(--color-background-secondary);border-radius:6px;color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);font-family:var(--font-mono)}
+
+.brand-table{width:100%;border-collapse:collapse;font-size:13px}
+.brand-table th{text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.brand-table td{padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.brand-table tr:last-child td{border-bottom:none}
+.cnt-badge{display:inline-block;background:var(--color-background-secondary);font-size:11px;padding:2px 7px;border-radius:10px;color:var(--color-text-secondary)}
+</style>
+
+<div class="pim-wrap">
+  <div class="header">
+    <div class="logo">AF</div>
+    <div>
+      <h1>Airba Fresh PIM <span>— система нейминга</span></h1>
+    </div>
+    <div style="margin-left:auto;font-size:12px;color:var(--color-text-secondary)">7 490 SKU · 173 families · 1 223 бренда</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('processed')">Обработанные SKU</button>
+    <button class="tab" onclick="switchTab('process')">Новый SKU</button>
+    <button class="tab" onclick="switchTab('families')">Families</button>
+    <button class="tab" onclick="switchTab('brands')">Бренды</button>
+  </div>
+
+  <div id="processed" class="section active">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Обработано</div><div class="stat-val">2</div><div class="stat-sub">MacCoffee · сессия</div></div>
+      <div class="stat-card"><div class="stat-label">Исправлено</div><div class="stat-val">2</div><div class="stat-sub">нейминг по формуле</div></div>
+      <div class="stat-card"><div class="stat-label">Статус</div><div class="stat-val" style="font-size:16px;color:#0F6E56">ok</div><div class="stat-sub">без ошибок</div></div>
+      <div class="stat-card"><div class="stat-label">Family</div><div class="stat-val" style="font-size:14px">coffee</div><div class="stat-sub">af_coffee_family</div></div>
+    </div>
+
+    <div class="sku-card">
+      <div class="sku-header">
+        <div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Штрихкод: <span style="font-family:var(--font-mono)">8887290146616</span></div>
+          <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">SKU — одна пачка (25.5 г × 20 пакетиков)</div>
+        </div>
+        <span class="sku-badge badge-fixed">✓ исправлен</span>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Исходное (некорректное)</div>
+        <div class="field-val strike">MacCoffee Di Torino Salted Caramel 20*20*25,5 gr</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Новое наименование</div>
+        <div class="field-val new-name">Напиток кофейный MacCoffee Di Torino соленая карамель 3-в-1 25,5 г</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Бренд</div>
+        <div class="field-val">MacCoffee</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Сущность</div>
+        <div class="field-val">Напиток кофейный</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Характеристика</div>
+        <div class="field-val">Di Torino · соленая карамель · растворимый 3-в-1</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Вес/Кол-во</div>
+        <div class="field-val">25,5 г (1 пакетик)</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Family</div>
+        <div class="field-val" style="font-family:var(--font-mono);font-size:12px">af_coffee_family</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Категории</div>
+        <div class="field-val" style="font-size:12px;font-family:var(--font-mono)">af_instant_coffee, af_coffee_3in1</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">is_weighted</div>
+        <div class="field-val">false</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">match_source</div>
+        <div class="field-val">supplier_spec</div>
+      </div>
+      <div class="reason-box">Исходное имя содержало форматирование в духе прайс-листа поставщика (20*20*25,5 gr). Извлечён штучный SKU — 1 пакетик 25.5 г. Характеристика «Di Torino» сохранена как суббренд.</div>
+    </div>
+
+    <div class="sku-card">
+      <div class="sku-header">
+        <div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Штрихкод: <span style="font-family:var(--font-mono)">8887290146623</span></div>
+          <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">SKU — блок (20 пачек × 20 пакетиков)</div>
+        </div>
+        <span class="sku-badge badge-fixed">✓ исправлен</span>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Исходное (некорректное)</div>
+        <div class="field-val strike">MacCoffee Di Torino Salted Caramel 20*20*25,5 gr</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Новое наименование</div>
+        <div class="field-val new-name">Напиток кофейный MacCoffee Di Torino соленая карамель 3-в-1 25,5 г × 20 шт</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Бренд</div>
+        <div class="field-val">MacCoffee</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Сущность</div>
+        <div class="field-val">Напиток кофейный</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Характеристика</div>
+        <div class="field-val">Di Torino · соленая карамель · растворимый 3-в-1</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Вес/Кол-во</div>
+        <div class="field-val">25,5 г × 20 шт (пачка 510 г)</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Family</div>
+        <div class="field-val" style="font-family:var(--font-mono);font-size:12px">af_coffee_family</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">Категории</div>
+        <div class="field-val" style="font-size:12px;font-family:var(--font-mono)">af_instant_coffee, af_coffee_3in1</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">is_weighted</div>
+        <div class="field-val">false</div>
+      </div>
+      <div class="field-row">
+        <div class="field-label">match_source</div>
+        <div class="field-val">supplier_spec</div>
+      </div>
+      <div class="reason-box">Блок из 20 пачек — отдельный торговый SKU. Нетто 510 г подтверждено (0.51 кг в спецификации). Исходное наименование не различало штуку и блок — исправлено разделением на два SKU с разными штрихкодами.</div>
+    </div>
+  </div>
+
+  <div id="process" class="section">
+    <div class="sku-input-area">
+      <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px">Отправить новый SKU на обработку</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px">Вставьте сырое наименование или штрихкод — система применит формулу нейминга и подберёт family/категории из вайтлиста</div>
+      <textarea id="skuInput" placeholder="Пример: Lays Сметана и Лук 150 г&#10;или штрихкод: 4606272060195"></textarea>
+      <button class="process-btn" onclick="sendSku()">Обработать SKU <span class="arr">↗</span></button>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;font-size:12px;color:var(--color-text-secondary)">
+      <div style="font-weight:500;color:var(--color-text-primary);margin-bottom:6px">Формула нейминга Airba Fresh 2026</div>
+      <div style="font-family:var(--font-mono);background:var(--color-background-primary);padding:6px 10px;border-radius:6px;margin-bottom:8px;border:0.5px solid var(--color-border-tertiary)">[Сущность] [Бренд] [Характеристика] [Вес/Объём]</div>
+      <div>Запрещено: «Акция», «Скидка», «В ассортименте», Litre, Kilo, лишние знаки препинания</div>
+      <div style="margin-top:4px">Весовой товар: [Сущность] [Бренд] кг — без цифры</div>
+    </div>
+  </div>
+
+  <div id="families" class="section">
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px">173 families — полный вайтлист из каталога. Только эти значения допустимы в поле family.</div>
+    <div class="fam-list" id="famList"></div>
+  </div>
+
+  <div id="brands" class="section">
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px">Топ брендов по количеству SKU. Это эталонные написания для маппинга.</div>
+    <table class="brand-table">
+      <thead><tr><th>#</th><th>Бренд</th><th>SKU</th></tr></thead>
+      <tbody id="brandBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const families=["af_Instant_noodles_family","af_air_freshener_family","af_all_for_bbq_family","af_baby_cereal_family","af_balms_conditioners_masks_family","af_beer_and_beer_drinks_family","af_berries_family","af_bread_products","af_breakfast_cereals_family","af_breakfast_family","af_buckwheat_family","af_buns_muffins_family","af_burgers_hotdogs_family","af_butter_ghee_family","af_cakes_pastries_desserts_family","af_canned_fish_family","af_canned_fruits_family","af_canned_meat_family","af_canned_vegetables_family","af_caramel_toffee_bars_family","af_cat_treats_family","af_caviar_caviar_snacks_family","af_cereals_family","af_chebureks_boreks_samsa_family","af_cheese_family","af_chicory_vegetable_drinks_family","af_child_care_family","af_childrens_drinks_family","af_chips_family","af_chocolate_candies_family","af_chocolate_family","af_cider_family","af_clams_snails_mussels_family","af_cleaning_equipment_family","af_cocoa_hot_chocolate_family","af_coffee_family","af_common_family","af_condensed_milk_and_cocktails_family","af_conditioners_and_rinses_family","af_confiture_family","af_cookie_family","af_cookies_candy_bars_crispbreads_family","af_cottage_cheese_family","af_cotton_pads_and_buds_family","af_cracker_straws_family","af_crackers_family","af_cream_and_milk_ice_cream_family","af_creams_and_serums_family","af_creams_lotions_oils_family","af_curd_cheese_family","af_deodorant","af_desserts_and_puddings_family","af_diet_bars_family","af_dog_treats_family","af_dough_family","af_dressing_refueling_family","af_dried_fruits_family","af_drinking_with_additives_family","af_drinking_yogurt_family","af_drying_bagels_crackers_family","af_dumplings_vareniki_family","af_eggs_family","af_fiber_and_bran_family","af_fillers_family","af_fish_family","af_flakes_family","af_flour_family","af_foam_and_bath_salt_family","af_food_preparation_and_storage_family","af_for_a_picnic_family","af_for_baking_and_desserts_family","af_for_bathrooms_and_toilets_family","af_for_cats_family","af_for_cleaning_pipes_family","af_for_dogs_family","af_for_glass_and_mirrors_family","af_for_kitchen_family","af_for_shoes_and_accessories_family","af_for_surfaces_family","af_for_the_holiday_family","af_from_meat_and_chicken_family","af_frozen_baked_goods_family","af_frozen_fruits_and_berries_family","af_frozen_vegetables_family","af_fruit_puree_family","af_fruits_family","af_gels_shower_mousses_family","af_greenery_family","af_gum_family","af_hair_styling_family","af_honey_family","af_hummus_and_pates_family","af_intimate_hygiene_family","af_jam_family","af_juices_nectars_and_compotes_family","af_kefir_and_fermented_milk_products_family","af_ketchup_family","af_legumes_family","af_lemonades_tea_kvass_family","af_lollipops_dragees_family","af_lozenge_family","af_made_from_poultry_and_rabbit_family","af_main_courses_family","af_makeup_remover_family","af_manti_khinkali_family","af_marmalade_family","af_masks_scrubs_patches_family","af_mayonnaise_horseradish_mustard_family","af_meat_and_poultry_family","af_meat_puree_family","af_meat_without_pork_family","af_milk_family","af_mixes_for_baking_and_desserts_family","af_mouth_rinse_family","af_national_pasta_family","af_nosh_family","af_nuts_family","af_olive_oil_for_dressing_family","af_olive_oil_for_frying_family","af_olives_capers_family","af_pads_tampons_family","af_paper_napkins_and_handkerchiefs_family","af_paper_towels_family","af_pasta_family","af_pastes_purees_family","af_peas_corn_beans_family","af_plant_milk_family","af_porridge_family","af_powders_and_gels_family","af_protein_bars_and_cookies_family","af_rice_family","af_salt_family","af_salty_pies_family","af_sauces_family","af_sausage_products_family","af_seafood_appetizers_family","af_seasonings_family","af_shampoos_family","af_shaving_and_depilatory_products_family","af_shrimp_and_sea_cocktails_family","af_small_load_of_bread_family","af_soap_family","af_soups_and_main_courses_family","af_sour_cream_family","af_spices_and_herbs_family","af_sponges_for_home_family","af_stain_removers_and_bleaches_family","af_sugar_free_confectionery_products_family","af_sugar_free_flour_products_family","af_sugar_sweeteners_family","af_sunflower_oil_family","af_sunflower_seeds_seeds_family","af_superfoods_family","af_syrups_toppings_family","af_tea_family","af_thick_yogurt_family","af_toilet_paper_family","af_tomatoes_cucumbers_family","af_toothbrushes_and_accessories_family","af_toothpaste_family","af_useful_family","af_useful_little_things_family","af_vegetable_mixtures_family","af_vegetable_oils_family","af_vegetable_puree_family","af_vinegar_family","af_waffles_family","af_washing_capsules_family","af_water_family","af_weighted_candies_family","af_wellness_and_relaxation_family","af_wet_wipes_family","af_wine_family"];
+const brands=[["Airba Fresh",266],["Приправыч",84],["President",55],["FoodMaster",54],["Яшкино",49],["Bonduelle",48],["Roshen",48],["ФрутоНяня",47],["Рахат",44],["Mfood.kz",44],["Barilla",43],["Савушкин",42],["Makfa",42],["Maggi",41],["Paclan",40],["Synergetic",39],["Kotanyi",38],["Lay's",37],["Агуша",35],["MacCoffee",12]];
+
+const fl=document.getElementById('famList');
+families.forEach(f=>{const d=document.createElement('div');d.className='fam-item';d.textContent=f;fl.appendChild(d)});
+
+const bb=document.getElementById('brandBody');
+brands.forEach(([b,c],i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td style="color:var(--color-text-secondary);font-size:12px">${i+1}</td><td>${b}</td><td><span class="cnt-badge">${c}</span></td>`;bb.appendChild(tr)});
+
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function sendSku(){
+  const val=document.getElementById('skuInput').value.trim();
+  if(!val)return;
+  sendPrompt('Обработай этот SKU по формуле Airba Fresh и верни JSON: ' + val);
+}
+</script>
